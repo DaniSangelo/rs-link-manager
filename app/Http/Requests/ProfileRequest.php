@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class ProfileRequest extends FormRequest
 {
@@ -29,7 +30,7 @@ class ProfileRequest extends FormRequest
                 'string',
                 'max:20',
                 'min:3',
-                'unique:users,handler,' . auth()->id()
+                Rule::unique('users')->ignore(auth()->user()),
             ],
         ];
     }
