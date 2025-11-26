@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Rules\CheckHandler;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -31,7 +32,20 @@ class ProfileRequest extends FormRequest
                 'max:20',
                 'min:3',
                 Rule::unique('users')->ignore(auth()->user()),
+                new CheckHandler(),
             ],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'handler.unique' => 'Este handler já está em uso.',
+            'handler.required' => 'O handler é obrigatório.',
+            'handler.string' => 'O handler deve ser uma string.',
+            'handler.max' => 'O handler deve ter no máximo 20 caracteres.',
+            'handler.min' => 'O handler deve ter pelo menos 3 caracteres.',
+            // 'handler.regex' => 'O handler deve iniciar com @ e conter apenas letras, números, _ e -',
         ];
     }
 }
