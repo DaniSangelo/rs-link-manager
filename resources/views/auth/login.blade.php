@@ -5,7 +5,7 @@
         <div>{{ $message }}</div>
     @endif
 
-    <form action="/login" method="POST">
+    <form action="{{ route('login') }}" method="POST">
         @csrf
         <div>
             <input type="email" name="email" placeholder="Email" value="<?=  old('email') ?>" />
