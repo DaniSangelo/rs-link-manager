@@ -17,6 +17,11 @@
                 <a href="{{ route('links.edit', $link) }}">
                     {{ $link->name }}
                 </a>
+                <form action="{{ route('links.destroy', $link) }}" method="POST" onsubmit="return confirm('Tem certeza que deseja remover esse link?')">
+                    @csrf
+                    @method('delete')
+                    <button> Deletar </button>
+                </form>
             </li>
         @endforeach
     </ul>
