@@ -14,7 +14,22 @@
 
     <ul>
         @foreach ($links as $link)
-            <li>
+            <li style="display:flex; margin: 5">
+
+                @unless ($loop->last)
+                    <form action="{{ route('links.down', $link) }}" method="POST">
+                        @csrf
+                        @method('patch')
+                        <button> 🔽 </button>
+                    </form>
+                @endunless
+                @unless ($loop->first)
+                    <form action="{{ route('links.up', $link) }}" method="POST">
+                        @csrf
+                        @method('patch')
+                        <button> 🔼</button>
+                    </form>
+                @endunless
                 {{-- 
                     Send model instead of id. In the route, I expect receive a model instead of if.
                     Then, if the sufix (edit) changing, the route still working.
