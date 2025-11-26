@@ -6,6 +6,12 @@
         <div>{{ $message }}</div>
     @endif
 
+    <a
+        href="{{ route('links.create') }}"
+    >
+        Adicionar Link
+    </a>
+
     <ul>
         @foreach ($links as $link)
             <li>

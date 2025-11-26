@@ -19,7 +19,11 @@
                 <div>{{ $message }}</div>
             @enderror
         </div>
-
+        <a
+            href="{{ route('dashboard') }}"
+        >
+            Cancelar
+        </a>
         <button type="submit">Salvar</button>
     </form>
 </div>
