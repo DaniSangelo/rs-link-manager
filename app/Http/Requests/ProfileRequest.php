@@ -5,11 +5,13 @@ namespace App\Http\Requests;
 use App\Rules\CheckHandler;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 class ProfileRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
+     * @property-read UploadedFile $photo
      */
     public function authorize(): bool
     {
@@ -26,6 +28,7 @@ class ProfileRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:30', 'min:3'],
             'description' => ['nullable', 'string', 'max:1000'],
+            'photo' => ['nullable', 'image', 'max:1024'],
             'handler' => [
                 'required',
                 'string',

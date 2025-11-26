@@ -4,9 +4,16 @@
         <div>{{ $message }}</div>
     @endif
 
-    <form action="{{ route('profile') }}" method="POST">
+    <form action="{{ route('profile') }}" method="POST" enctype="multipart/form-data">
         @csrf
         @method('put')
+        <div>
+            <img
+                src="/storage/{{ $user->photo }}"
+                alt="User's profile photo"
+            />
+            <input type="file" name="photo" />
+        </div>
         <div>
             <input type="text" name="name" placeholder="Name" value="<?=  old('name', $user->name) ?>" />
             @error('name')
