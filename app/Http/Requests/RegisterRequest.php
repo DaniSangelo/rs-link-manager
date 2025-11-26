@@ -26,23 +26,13 @@ class RegisterRequest extends FormRequest
         return [
             'name' => 'string|required',
             'email' => 'string|required|email|confirmed|unique:users,email',
-            'password' => ['required', 'string', Password::min(8)
-                ->letters()
-                ->mixedCase()
-                ->numbers()
-                ->symbols()
-                ->uncompromised()],
+            'password' => ['required', 'string', Password::defaults()],
         ];
     }
 
     public function tryToRegister()
     {
-        $user = new User();
-        $user->name = $this->input('name');
-        $user->email = $this->input('email');
-        $user->password = $this->input('password');
-        $user->save();
-
+        $user = User::query()->create($this->validated());
         auth()->login($user);
 
         return true;
