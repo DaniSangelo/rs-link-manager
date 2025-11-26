@@ -1,10 +1,20 @@
 <div>
     @csrf
     <h1>Dashboard</h1>
+
+    @if ($message = session()->get('message'))
+        <div>{{ $message }}</div>
+    @endif
+
     <ul>
         @foreach ($links as $link)
             <li>
-                <a href="links/{{ $link->id }}">
+                {{-- 
+                    Send model instead of id. In the route, I expect receive a model instead of if.
+                    Then, if the sufix (edit) changing, the route still working.
+                    Route::get('/links/{link}/edit', [LinkController::class, 'edit'])->name('links.edit');
+                --}}
+                <a href="{{ route('links.edit', $link) }}">
                     {{ $link->name }}
                 </a>
             </li>
