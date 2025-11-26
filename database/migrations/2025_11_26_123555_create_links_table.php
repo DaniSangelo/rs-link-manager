@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('link');
             $table->string('name');
             $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            $table->unsignedTinyInteger('sort')->default(0);
             $table->timestamps();
         });
     }
