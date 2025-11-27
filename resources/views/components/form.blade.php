@@ -1,7 +1,7 @@
-@props(['route', 'post' => null, 'put' => null])
+@props(['route', 'post' => null, 'put' => null, 'delete' => null, 'patch' => null])
 
 @php
-    $method = $post || $put ? 'POST' : 'GET';
+    $method = $post || $put || $delete || $patch ? 'POST' : 'GET';
 @endphp
 
 <form
@@ -12,6 +12,14 @@
     @csrf
     @if($put)
         @method('put')
+    @endif
+
+    @if($delete)
+        @method('delete')
+    @endif
+
+    @if($patch)
+        @method('patch')
     @endif
 
     {{ $slot }}
