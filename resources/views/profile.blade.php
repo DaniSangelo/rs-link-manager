@@ -1,47 +1,31 @@
 <x-layout.app>
-    <div>
-        <h1> Profile </h1>
-        @if ($message = session()->get('message'))
-            <div>{{ $message }}</div>
-        @endif
-
-        <form action="{{ route('profile') }}" method="POST" enctype="multipart/form-data">
-            @csrf
-            @method('put')
-            <div>
-                <img
-                    src="/storage/{{ $user->photo }}"
-                    alt="User's profile photo"
-                />
-                <input type="file" name="photo" />
-            </div>
-            <div>
-                <input type="text" name="name" placeholder="Name" value="<?=  old('name', $user->name) ?>" />
-                @error('name')
-                    <div>{{ $message }}</div>
-                @enderror
-            </div>
-            <div>
-                <textarea name="description" placeholder="Bio"><?=  old('description', $user->description) ?></textarea>
-                @error('description')
-                    <div>{{ $message }}</div>
-                @enderror
-            </div>
-            <div>
-                <span>biolinks.com.br/</span>
-                <input name="handler" placeholder="@seulink" value="{{ old('handler', $user->handler) }}" />
-                @error('handler')
-                    <div>{{ $message }}</div>
-                @enderror
-            </div>
-
-
-            <a
-                href="{{ route('dashboard') }}"
-            >
-                Cancelar
-            </a>
-            <button type="submit">Salvar</button>
-        </form>
-    </div>
+    <x-container>
+        <x-card title="Profile">
+            <x-form :route="route('profile')" put id="form" enctype="multipart/form-data">
+                <div class="flex items-center gap-2">
+                    <div class="avatar">
+                        <div class="w-24 rounded-xl">
+                            <img
+                                src="/storage/{{ $user->photo }}"
+                                alt="User's profile photo"
+                                class=""
+                            />
+                        </div>
+                    </div>
+                    <x-file-input name="photo" />
+                </div>
+                <x-input name="name" placeholder="Name" value="{{ old('name', $user->name) }}" />
+                <x-textarea name="description" placeholder="Bio">{{ old('description', $user->description) }}</x-textarea>
+                <x-input name="handler" prefix="biolinks.com.br/" placeholder="@seulink" value="{{ old('handler', $user->handler) }}" />
+            </x-form>
+            <x-slot:actions>
+                <x-a :href="route('dashboard')">
+                    Cancel
+                </x-a>
+                <x-button form="form" type="submit">
+                    Salvar
+                </x-button>
+            </x-slot:actions>
+        </x-card>
+    </x-container>
 </x-layout.app>

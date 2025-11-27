@@ -1,9 +1,18 @@
-@props(['route', 'post' => null])
+@props(['route', 'post' => null, 'put' => null])
+
+@php
+    $method = $post || $put ? 'POST' : 'GET';
+@endphp
+
 <form
     action="{{ $route }}"
-    method="{{ $post ? 'POST' : 'GET' }}"
+    method="{{ $method }}"
     {{ $attributes->class(['flex flex-col gap-4']) }}
 >
     @csrf
+    @if($put)
+        @method('put')
+    @endif
+
     {{ $slot }}
 </form>
