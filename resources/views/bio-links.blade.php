@@ -1,17 +1,23 @@
 <x-layout.app>
-    <div>
-        <x-img src="/storage/{{ $user->photo }}" alt="User's profile photo" />
-        <h2> User {{ $user->name }} :: {{ $user->id }}</h2>
-        <h3> {{ $user->description }}</h3>
-        <ul>
-            @foreach ($user->links as $link)
-                <li style="display:flex; margin: 5">
+    <x-container>
+        <div class="text-center space-y-2 w-2/3">
+            <x-img
+                src="/storage/{{ $user->photo }}"
+                alt="User's profile photo"
+            />
+            <div class="text-2xl font-bold tracking-wide"> {{ $user->name }} </div>
+            <div class="text-sm opacity-80 mb-6"> {{ $user->description }} </div>
 
-                    <a href="{{ $link->link }}" target="_blank">
-                        {{ $link->id }}.{{ $link->name }}
-                    </a>
-                </li>
-            @endforeach
-        </ul>
-    </div>
+            <ul class="space-y-2 text-center">
+                @foreach ($user->links as $link)
+                    <li class="flex items-center justify-center gap-2">
+                        <x-button href="{{ $link->link }}" block outline info target="_blank">
+                            {{ $link->name }}
+                        </x-button>
+                    </li>
+                @endforeach
+            </ul>
+
+        </div>
+    </x-container>
 </x-layout.app>
