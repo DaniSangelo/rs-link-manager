@@ -1,7 +1,7 @@
 @props(['name'])
 <div>
     <input
-        class="input input-bordered"
+        class="input input-bordered w-full"
         name="{{ $name }}"
         {{ $attributes }}
     />

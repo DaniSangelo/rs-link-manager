@@ -6,6 +6,9 @@
                 <x-input name="password" type="password" placeholder="Senha" />
             </x-form>
             <x-slot:actions>
+                <x-a :href="route('register')">
+                    Don't have an account?
+                </x-a>
                 <x-button form="login-form" type="submit">
                     Login
                 </x-button>
