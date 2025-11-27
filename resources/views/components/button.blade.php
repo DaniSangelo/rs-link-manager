@@ -1,3 +1,25 @@
-<button {{ $attributes->class(['btn btn-primary']) }}>
+@props([
+    'href' => null,
+    'block' => null,
+    'outline' => null,
+    'info' => null,
+    'ghost' => null,
+])
+
+@php
+    $tag = $href ? 'a' : 'button';
+@endphp
+
+
+<{{ $tag }}
+    {{ $attributes->class([
+        'btn btn-primary',
+        'btn-block' => $block,
+        'btn-outline' => $outline,
+        'btn-info' => $info,
+        'btn-ghost' => $ghost,
+    ]) }}
+    {{ $href ? "href=$href" : '' }}
+>
     {{ $slot }}
-</button>
+</{{ $tag }}>
