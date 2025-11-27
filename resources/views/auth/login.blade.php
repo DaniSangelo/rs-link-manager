@@ -1,26 +1,15 @@
 <x-layout.app>
-    <div>
-        <h1> Login </h1>
-
-        @if($message = session()->get('message'))
-            <div>{{ $message }}</div>
-        @endif
-
-        <form action="{{ route('login') }}" method="POST">
-            @csrf
-            <div>
-                <input type="email" name="email" placeholder="Email" value="<?=  old('email') ?>" />
-                @error('email')
-                    <div>{{ $message }}</div>
-                @enderror
-            </div>
-            <div>
-                <input type="password" name="password" placeholder="Senha">
-                @error('password')
-                    <div>{{ $message }}</div>
-                @enderror
-            </div>
-            <button type="submit">Login</button>
-        </form>
-    </div>
+    <x-container>
+        <x-card title="Login">
+            <x-form :route="route('login')" post id="login-form">
+                <x-input name="email" placeholder="Email" value="{{ old('email') }}" />
+                <x-input name="password" type="password" placeholder="Senha" />
+            </x-form>
+            <x-slot:actions>
+                <x-button form="login-form" type="submit">
+                    Login
+                </x-button>
+            </x-slot:actions>
+        </x-card>
+    </x-container>
 </x-layout.app>
