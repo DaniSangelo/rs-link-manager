@@ -7,6 +7,9 @@
             <x-button :href="route('links.create')" ghost>
                 Add link
             </x-button>
+            <x-button :href="route('logout')" outline>
+                <x-icons.logout class="w-4 h-4"/>
+            </x-button>
         </div>
 
         <div class="text-center space-y-2 w-2/3">
